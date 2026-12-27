@@ -91,14 +91,14 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
 
         {/* Inquiry Form View */}
         <div id="inquiryFormView" className={submitted ? 'hidden' : ''}>
-          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A3FF12] mb-1.5">
-            NEW PROJECT BRIEF
+          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A3FF12] mb-1.5 pr-12">
+            LET&apos;S CONNECT
           </div>
-          <h3 id="inquiryModalHeading" className="font-display text-2xl sm:text-3xl font-bold uppercase text-white">
-            Let&apos;s Build Together
+          <h3 id="inquiryModalHeading" className="font-display text-2xl sm:text-3xl font-bold uppercase text-white pr-12">
+            Have a Project in Mind?
           </h3>
           <p className="text-sm text-[#9CA3AF] mt-1 mb-6">
-            Select your project track and share a few details. Our lead architect will respond within 24 hours.
+            Let&apos;s discuss your business goals and explore how the right website can help you build a stronger online presence.
           </p>
 
           <form id="projectInquiryForm" onSubmit={handleSubmit} className="space-y-4">
@@ -128,7 +128,7 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
             {/* Service Toggle Pills */}
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-2">
-                Project Track
+                Service Required
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {SERVICE_OPTIONS.map((option) => {
@@ -173,7 +173,7 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
               </div>
               <div>
                 <label htmlFor="clientEmail" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
-                  Work Email
+                  Email Address
                 </label>
                 <input
                   id="clientEmail"
@@ -192,7 +192,7 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="companyName" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
-                  Company <span className="text-white/40">(Optional)</span>
+                  Business / Company Name <span className="text-white/40">(Optional)</span>
                 </label>
                 <input
                   id="companyName"
@@ -224,7 +224,7 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
 
             <div>
               <label htmlFor="projectScope" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
-                Project Goals &amp; URL
+                Project Details
               </label>
               <textarea
                 id="projectScope"
@@ -234,7 +234,7 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                 value={projectScope}
                 onChange={(e) => setProjectScope(e.target.value)}
                 disabled={submitting}
-                placeholder="Tell us about your vision, current website URL, or target launch timeline..."
+                placeholder="Tell us about your business, goals, current website (if any), and what you need..."
                 className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
               />
             </div>
@@ -244,7 +244,7 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
               disabled={submitting}
               className="w-full py-3.5 rounded-lg bg-[#A3FF12] text-[#080B0A] font-display font-bold text-sm uppercase tracking-wider hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-electric-sm cursor-pointer"
             >
-              {submitting ? 'Transmitting Brief...' : 'Transmit Project Brief \u2192'}
+              {submitting ? 'Sending Inquiry...' : 'Send Project Inquiry \u2192'}
             </button>
           </form>
         </div>

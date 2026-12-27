@@ -41,7 +41,7 @@ function Navbar({ onOpenProjectModal }) {
         </a>
 
         {/* Center: Clean Horizontal Navigation Links */}
-        <nav className="hidden md:flex items-center gap-10" aria-label="Primary Navigation">
+        <nav className="hidden lg:flex items-center gap-10" aria-label="Primary Navigation">
           <a href="#home" className="nav-link text-sm font-medium text-[#9CA3AF] hover:text-white transition-colors">Home</a>
           <a href="#services" className="nav-link text-sm font-medium text-[#9CA3AF] hover:text-white transition-colors">Services</a>
           <a href="#projects" className="nav-link text-sm font-medium text-[#9CA3AF] hover:text-white transition-colors">Projects</a>
@@ -73,7 +73,7 @@ function Navbar({ onOpenProjectModal }) {
             aria-label="Toggle Menu"
             aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2.5 rounded-lg bg-[#151A17] text-white border border-white/10 hover:border-[#A3FF12]"
+            className="lg:hidden p-2.5 rounded-lg bg-[#151A17] text-white border border-white/10 hover:border-[#A3FF12]"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -85,7 +85,7 @@ function Navbar({ onOpenProjectModal }) {
       {/* Mobile Dropdown */}
       <div
         id="mobileMenu"
-        className={`${mobileMenuOpen ? 'block' : 'hidden'} md:hidden bg-[#080B0A] border-b border-white/10 px-6 py-5 space-y-3`}
+        className={`${mobileMenuOpen ? 'block' : 'hidden'} lg:hidden bg-[#080B0A] border-b border-white/10 px-6 py-5 space-y-3`}
       >
         <a href="#home" onClick={handleMobileNavClick} className="block py-2 text-sm font-medium text-[#9CA3AF] hover:text-[#A3FF12]">Home</a>
         <a href="#services" onClick={handleMobileNavClick} className="block py-2 text-sm font-medium text-[#9CA3AF] hover:text-[#A3FF12]">Services</a>

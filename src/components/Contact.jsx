@@ -15,15 +15,19 @@ function Contact({ onOpenProjectModal }) {
 
           <div className="relative max-w-3xl mx-auto space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#080B0A] border border-white/10 font-mono text-[11px] uppercase tracking-[0.16em] text-[#A3FF12]">
-              <span>INITIATE COLLABORATION</span>
+              <span>LET&apos;S CONNECT</span>
             </div>
 
             <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-[-0.03em] leading-[1.03] text-white">
-              READY TO BUILD SOMETHING <span className="text-[#A3FF12]">GREAT?</span>
+              Have a Project in <span className="text-[#A3FF12]">Mind?</span>
             </h2>
 
             <p className="text-base sm:text-lg text-[#9CA3AF] max-w-xl mx-auto leading-relaxed">
-              Let&apos;s turn your business vision into a powerful digital experience.
+              Let&apos;s discuss your business goals and explore how the right website can help you build a stronger online presence.
+            </p>
+
+            <p className="text-sm font-medium text-white/80">
+              Let&apos;s build something meaningful together.
             </p>
 
             <div className="pt-4">
@@ -32,7 +36,7 @@ function Contact({ onOpenProjectModal }) {
                 onClick={() => onOpenProjectModal('Website Design & Development')}
                 className="group inline-flex items-center gap-3 px-8 py-4 rounded-lg bg-[#A3FF12] text-[#080B0A] font-display font-bold text-sm sm:text-base uppercase tracking-wider hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 shadow-electric-sm cursor-pointer"
               >
-                <span>Let&apos;s Work Together</span>
+                <span>Send Project Inquiry</span>
                 <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>

@@ -6,14 +6,14 @@ function Services({ onOpenProjectModal }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
             <div className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-[#A3FF12] mb-3">
-              01 // SERVICES
+              01 // WHAT WE DO
             </div>
             <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-[-0.03em] leading-[1.05] text-white">
-              BUILT FOR DIGITAL DOMINANCE
+              Digital Solutions for Your Business.
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#9CA3AF] max-w-md">
-            Focused, high-impact digital engineering tailored to turn ambitious brands into category leaders.
+            We create purposeful websites that help businesses present their services, build credibility, and connect with their audience.
           </p>
         </div>
 
@@ -44,14 +44,14 @@ function Services({ onOpenProjectModal }) {
                 Website Design &amp; Development
               </h3>
               <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed mb-8">
-                Architecting bespoke, high-speed, responsive websites engineered from the ground up to convert visitors, command authority, and scale effortlessly with your business.
+                From business websites to landing pages, we build responsive and user-friendly websites that communicate your brand and make it easier for customers to discover your services.
               </p>
 
               {/* Interactive Hover-Inspired Visual Schematic: Architectural UI Layer Grid */}
               <div className="schematic-box rounded-xl border p-4 mb-8">
                 <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#9CA3AF] mb-3">
                   <span>COMPONENT_GRID // ARCHITECTURE</span>
-                  <span className="text-[#72D92A] group-hover:text-[#A3FF12]">99.8 LIGHTHOUSE</span>
+                  <span className="text-[#72D92A] group-hover:text-[#A3FF12]">RESPONSIVE LAYOUT</span>
                 </div>
                 <div className="grid grid-cols-12 gap-2.5">
                   <div className="col-span-12 h-6 rounded border border-white/10 schematic-accent flex items-center justify-between px-2.5 text-[10px] font-mono text-white/60">
@@ -80,9 +80,11 @@ function Services({ onOpenProjectModal }) {
             {/* Key Deliverables & Action */}
             <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex flex-wrap gap-2">
-                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Bespoke UI/UX Design</span>
-                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Modern Frontend &amp; CMS</span>
-                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Technical SEO &amp; Speed</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Custom website design</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Responsive development</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Service and business pages</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Contact forms and inquiry integration</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Basic on-page SEO setup</span>
               </div>
 
               <button
@@ -90,7 +92,7 @@ function Services({ onOpenProjectModal }) {
                 onClick={() => onOpenProjectModal('Website Design & Development')}
                 className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#A3FF12] hover:underline whitespace-nowrap cursor-pointer"
               >
-                <span>Initiate Build</span>
+                <span>Start a Project</span>
                 <span>&rarr;</span>
               </button>
             </div>
@@ -120,14 +122,14 @@ function Services({ onOpenProjectModal }) {
                 Website Redesign
               </h3>
               <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed mb-8">
-                Re-architecting outdated, slow, or fragmented websites into cutting-edge digital flagships with elevated UX, modern visual authority, and measurable conversion lift.
+                Give your existing website a clearer structure and a more modern experience. We improve its design, usability, responsiveness, and overall presentation.
               </p>
 
               {/* Interactive Hover-Inspired Visual Schematic: Legacy Grid -> Modern System Morph */}
               <div className="schematic-box rounded-xl border p-4 mb-8">
                 <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#9CA3AF] mb-3">
                   <span>TRANSFORMATION_ENGINE // v1 &rarr; v2</span>
-                  <span className="text-[#72D92A] group-hover:text-[#A3FF12]">+210% UX VELOCITY</span>
+                  <span className="text-[#72D92A] group-hover:text-[#A3FF12]">MODERN STRUCTURE</span>
                 </div>
                 <div className="grid grid-cols-11 gap-2.5 items-center">
                   {/* Legacy Wireframe */}
@@ -167,9 +169,11 @@ function Services({ onOpenProjectModal }) {
             {/* Key Deliverables & Action */}
             <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex flex-wrap gap-2">
-                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">UX &amp; Conversion Audit</span>
-                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Visual Identity Modernization</span>
-                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Seamless Migration</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Modern visual redesign</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Layout and navigation improvements</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Mobile responsiveness</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Performance and usability improvements</span>
+                <span className="px-2.5 py-1 rounded bg-[#080B0A] border border-white/10 text-xs font-medium text-white/90">Basic on-page SEO improvements</span>
               </div>
 
               <button
@@ -177,7 +181,7 @@ function Services({ onOpenProjectModal }) {
                 onClick={() => onOpenProjectModal('Website Redesign')}
                 className="inline-flex items-center gap-1.5 font-display text-xs font-bold uppercase tracking-wider text-[#A3FF12] hover:underline whitespace-nowrap cursor-pointer"
               >
-                <span>Transform Site</span>
+                <span>Request Redesign</span>
                 <span>&rarr;</span>
               </button>
             </div>

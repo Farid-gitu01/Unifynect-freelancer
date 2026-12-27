@@ -125,6 +125,34 @@
   animation: timelinePulse 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+/* 3D Network Earth Marker Pulse */
+@keyframes globeNodePulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.78;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.45);
+    opacity: 0;
+  }
+}
+.globe-node-pulse {
+  animation: globeNodePulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-node-pulse {
+    animation: none;
+    opacity: 0.25;
+    transform: translate(-50%, -50%) scale(1.45);
+  }
+  .timeline-pulse-dot {
+    animation: none;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

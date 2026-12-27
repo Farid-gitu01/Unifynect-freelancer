@@ -2,13 +2,13 @@ const PLATFORM_LOGIN_URL =
   import.meta.env.VITE_PLATFORM_LOGIN_URL ||
   'https://unifynect-agency-platform.vercel.app/login';
 
-function Footer() {
+function Footer({ onOpenProjectModal }) {
   return (
     <footer className="bg-[#080B0A] border-t border-white/[0.08]">
       <div className="max-w-[1380px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12">
-          {/* Brand Column (5 Cols) */}
-          <div className="lg:col-span-5 space-y-5">
+          {/* Brand Column (4 Cols) */}
+          <div className="lg:col-span-4 space-y-5">
             <a href="#home" className="inline-flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-[#151A17] border border-white/10 flex items-center justify-center">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -38,19 +38,15 @@ function Footer() {
               Connecting Ideas. Building Digital Experiences.
             </p>
 
-            {/* Studio Status Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-[#151A17] border border-white/[0.08]">
-              <span className="w-2 h-2 rounded-full bg-[#A3FF12] animate-pulse" />
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF]">
-                STUDIO STATUS: ACCEPTING NEW PROJECTS
-              </span>
-            </div>
+            <p className="text-sm text-[#9CA3AF] leading-relaxed max-w-sm">
+              We design and develop modern websites that help businesses build a stronger digital presence.
+            </p>
           </div>
 
-          {/* Services Column (3 Cols) */}
+          {/* Our Services Column (3 Cols) */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#A3FF12]">
-              Services
+              Our Services
             </h4>
             <ul className="space-y-3 text-sm text-[#9CA3AF]">
               <li>
@@ -62,10 +58,10 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Navigation Column (2 Cols) */}
+          {/* Quick Links Column (2 Cols) */}
           <div className="lg:col-span-2 space-y-4">
             <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#A3FF12]">
-              Navigation
+              Quick Links
             </h4>
             <ul className="space-y-3 text-sm text-[#9CA3AF]">
               <li><a href="#home" className="hover:text-white transition-colors">Home</a></li>
@@ -85,25 +81,29 @@ function Footer() {
             </ul>
           </div>
 
-          {/* Social Column (2 Cols) */}
-          <div className="lg:col-span-2 space-y-4">
-            <h4 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#A3FF12]">
-              Social
+          {/* Final CTA Column (3 Cols) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="font-display text-base font-bold uppercase text-white">
+              Ready to Build Your Website?
             </h4>
-            <ul className="space-y-3 text-sm text-[#9CA3AF]">
-              <li><a href="#contact" className="hover:text-[#A3FF12] transition-colors">LinkedIn &#8599;</a></li>
-              <li><a href="#contact" className="hover:text-[#A3FF12] transition-colors">X (Twitter) &#8599;</a></li>
-              <li><a href="#contact" className="hover:text-[#A3FF12] transition-colors">GitHub &#8599;</a></li>
-              <li><a href="#contact" className="hover:text-[#A3FF12] transition-colors">Dribbble &#8599;</a></li>
-            </ul>
+            <p className="text-sm text-[#9CA3AF] leading-relaxed">
+              Let&apos;s turn your business idea into a meaningful digital experience.
+            </p>
+            <button
+              type="button"
+              onClick={() => onOpenProjectModal('Website Design & Development')}
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#A3FF12] text-[#080B0A] font-display font-bold text-xs uppercase tracking-wider hover:brightness-110 transition-all shadow-electric-sm cursor-pointer"
+            >
+              Let&apos;s Talk
+            </button>
           </div>
         </div>
 
         {/* Bottom Legal / Copyright Bar */}
         <div className="mt-16 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9CA3AF]">
-          <p>&copy; 2026 Unifynect Digital Agency. All rights reserved.</p>
+          <p>&copy; 2026 Unifynect. All rights reserved.</p>
           <div className="font-mono text-[11px] text-white/50">
-            ENGINEERED BY UNIFYNECT STUDIO
+            CONNECTING IDEAS. BUILDING DIGITAL EXPERIENCES.
           </div>
         </div>
       </div>

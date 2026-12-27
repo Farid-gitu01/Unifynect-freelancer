@@ -76,7 +76,7 @@ function App() {
       <Process />
       <Testimonials />
       <Contact onOpenProjectModal={openProjectModal} />
-      <Footer />
+      <Footer onOpenProjectModal={openProjectModal} />
       <ProjectModal
         isOpen={projectModalOpen}
         selectedService={selectedService}

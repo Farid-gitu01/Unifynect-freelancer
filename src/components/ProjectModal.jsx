@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { submitPublicInquiry } from '../services/inquiryService.js';
 
 const SERVICE_OPTIONS = [
   { value: 'Website Design & Development', label: 'Website Design & Dev' },
@@ -7,24 +8,54 @@ const SERVICE_OPTIONS = [
 
 function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [confirmedService, setConfirmedService] = useState('');
   const [clientName, setClientName] = useState('');
   const [clientEmail, setClientEmail] = useState('');
+  const [companyName, setCompanyName] = useState('');
+  const [phone, setPhone] = useState('');
   const [projectScope, setProjectScope] = useState('');
+  const [website, setWebsite] = useState('');
 
   useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
+      setErrorMsg('');
     }
   }, [isOpen]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setConfirmedService(selectedService);
-    setSubmitted(true);
-    setClientName('');
-    setClientEmail('');
-    setProjectScope('');
+    if (submitting) return;
+
+    setErrorMsg('');
+    setSubmitting(true);
+
+    try {
+      await submitPublicInquiry({
+        fullName: clientName,
+        email: clientEmail,
+        companyName,
+        serviceInterest: selectedService,
+        projectScope,
+        phone,
+        website,
+      });
+
+      setConfirmedService(selectedService);
+      setSubmitted(true);
+      setClientName('');
+      setClientEmail('');
+      setCompanyName('');
+      setPhone('');
+      setProjectScope('');
+      setWebsite('');
+    } catch (err) {
+      setErrorMsg(err?.message || 'Unable to submit your inquiry right now. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleBackdropClick = (e) => {
@@ -37,12 +68,12 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
     <div
       id="projectModal"
       onClick={handleBackdropClick}
-      className={`fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} items-center justify-center p-4 bg-[#080B0A]/85 backdrop-blur-md`}
+      className={`fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} items-center justify-center p-4 overflow-y-auto bg-[#080B0A]/85 backdrop-blur-md`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="inquiryModalHeading"
     >
-      <div className="relative w-full max-w-lg rounded-2xl bg-[#151A17] border border-white/15 p-6 sm:p-8 shadow-2xl">
+      <div className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-[#151A17] border border-white/15 p-6 sm:p-8 shadow-2xl">
         {/* Corner Accents */}
         <span className="pointer-events-none absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#A3FF12]" />
         <span className="pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#A3FF12]" />
@@ -71,6 +102,29 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
           </p>
 
           <form id="projectInquiryForm" onSubmit={handleSubmit} className="space-y-4">
+            {/* Hidden honeypot field — bots fill it, legitimate visitors leave it empty */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
+
+            {errorMsg && (
+              <div
+                role="alert"
+                className="p-3 rounded-lg bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 leading-relaxed"
+              >
+                {errorMsg}
+              </div>
+            )}
+
             {/* Service Toggle Pills */}
             <div>
               <label className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-2">
@@ -84,8 +138,9 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                       key={option.value}
                       type="button"
                       data-service={option.value}
+                      disabled={submitting}
                       onClick={() => onSelectService(option.value)}
-                      className={`service-pill px-3.5 py-3 rounded-lg border text-left font-display text-xs font-bold uppercase tracking-wide transition-all cursor-pointer ${
+                      className={`service-pill px-3.5 py-3 rounded-lg border text-left font-display text-xs font-bold uppercase tracking-wide transition-all cursor-pointer disabled:opacity-60 ${
                         isActive
                           ? 'border-[#A3FF12] bg-[#A3FF12]/15 text-[#A3FF12]'
                           : 'border-white/10 bg-[#080B0A] text-[#9CA3AF] hover:border-white/25'
@@ -108,10 +163,12 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                   id="clientName"
                   type="text"
                   required
+                  maxLength={120}
+                  disabled={submitting}
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Jordan Vance"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
                 />
               </div>
               <div>
@@ -122,10 +179,45 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                   id="clientEmail"
                   type="email"
                   required
+                  maxLength={180}
+                  disabled={submitting}
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="jordan@company.com"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="companyName" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                  Company <span className="text-white/40">(Optional)</span>
+                </label>
+                <input
+                  id="companyName"
+                  type="text"
+                  maxLength={160}
+                  value={companyName}
+                  onChange={(e) => setCompanyName(e.target.value)}
+                  placeholder="Acme Studio"
+                  disabled={submitting}
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
+                />
+              </div>
+              <div>
+                <label htmlFor="phone" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                  Phone <span className="text-white/40">(Optional)</span>
+                </label>
+                <input
+                  id="phone"
+                  type="tel"
+                  maxLength={30}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+91 98000 00000"
+                  disabled={submitting}
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
                 />
               </div>
             </div>
@@ -138,18 +230,21 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                 id="projectScope"
                 rows={3}
                 required
+                maxLength={2000}
                 value={projectScope}
                 onChange={(e) => setProjectScope(e.target.value)}
+                disabled={submitting}
                 placeholder="Tell us about your vision, current website URL, or target launch timeline..."
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12]"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-lg bg-[#A3FF12] text-[#080B0A] font-display font-bold text-sm uppercase tracking-wider hover:brightness-110 transition-all shadow-electric-sm cursor-pointer"
+              disabled={submitting}
+              className="w-full py-3.5 rounded-lg bg-[#A3FF12] text-[#080B0A] font-display font-bold text-sm uppercase tracking-wider hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-electric-sm cursor-pointer"
             >
-              Transmit Project Brief &rarr;
+              {submitting ? 'Transmitting Brief...' : 'Transmit Project Brief \u2192'}
             </button>
           </form>
         </div>

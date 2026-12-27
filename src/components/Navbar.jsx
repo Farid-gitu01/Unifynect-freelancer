@@ -1,5 +1,9 @@
 import { useState } from 'react';
 
+const PLATFORM_LOGIN_URL =
+  import.meta.env.VITE_PLATFORM_LOGIN_URL ||
+  'https://unifynect-agency-platform.vercel.app/login';
+
 function Navbar({ onOpenProjectModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -45,8 +49,16 @@ function Navbar({ onOpenProjectModal }) {
           <a href="#contact" className="nav-link text-sm font-medium text-[#9CA3AF] hover:text-white transition-colors">Contact</a>
         </nav>
 
-        {/* Right: Bright Electric Green CTA Button + Mobile Toggle */}
+        {/* Right: Login Link + Bright Electric Green CTA Button + Mobile Toggle */}
         <div className="flex items-center gap-3">
+          <a
+            href={PLATFORM_LOGIN_URL}
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-white/15 text-sm font-medium text-white/90 hover:text-white hover:border-[#A3FF12] transition-colors"
+          >
+            Login
+          </a>
+
           <button
             type="button"
             onClick={() => onOpenProjectModal('Website Design & Development')}
@@ -80,6 +92,14 @@ function Navbar({ onOpenProjectModal }) {
         <a href="#projects" onClick={handleMobileNavClick} className="block py-2 text-sm font-medium text-[#9CA3AF] hover:text-[#A3FF12]">Projects</a>
         <a href="#about" onClick={handleMobileNavClick} className="block py-2 text-sm font-medium text-[#9CA3AF] hover:text-[#A3FF12]">About</a>
         <a href="#contact" onClick={handleMobileNavClick} className="block py-2 text-sm font-medium text-[#9CA3AF] hover:text-[#A3FF12]">Contact</a>
+        <a
+          href={PLATFORM_LOGIN_URL}
+          rel="noopener noreferrer"
+          onClick={handleMobileNavClick}
+          className="block py-2 text-sm font-medium text-[#A3FF12] hover:underline"
+        >
+          Login &rarr;
+        </a>
       </div>
     </header>
   );

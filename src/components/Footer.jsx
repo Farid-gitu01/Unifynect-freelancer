@@ -1,3 +1,7 @@
+const PLATFORM_LOGIN_URL =
+  import.meta.env.VITE_PLATFORM_LOGIN_URL ||
+  'https://unifynect-agency-platform.vercel.app/login';
+
 function Footer() {
   return (
     <footer className="bg-[#080B0A] border-t border-white/[0.08]">
@@ -69,6 +73,15 @@ function Footer() {
               <li><a href="#projects" className="hover:text-white transition-colors">Projects</a></li>
               <li><a href="#about" className="hover:text-white transition-colors">About</a></li>
               <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
+              <li>
+                <a
+                  href={PLATFORM_LOGIN_URL}
+                  rel="noopener noreferrer"
+                  className="hover:text-[#A3FF12] transition-colors"
+                >
+                  Login &#8599;
+                </a>
+              </li>
             </ul>
           </div>
 

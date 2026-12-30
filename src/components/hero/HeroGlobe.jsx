@@ -58,11 +58,11 @@ const FRAG_SHADER = `
     // Unified outer halo color/alpha so sphere edge transition is completely seamless
     vec3 edgeNormal = normalize(vec3(p.x, p.y, 0.15));
     float sunWrap = smoothstep(-0.35, 0.85, dot(edgeNormal, lightDir));
-    vec3 baseAtmo = vec3(0.14, 0.24, 0.27);
-    vec3 limeAtmo = vec3(0.639, 1.0, 0.071); // #A3FF12
-    vec3 haloColor = mix(baseAtmo, limeAtmo, 0.26 * sunWrap + 0.06);
+    vec3 baseAtmo = vec3(0.18, 0.165, 0.14);
+    vec3 goldAtmo = vec3(0.839, 0.718, 0.478); // #D6B77A Champagne Gold
+    vec3 haloColor = mix(baseAtmo, goldAtmo, 0.30 * sunWrap + 0.08);
     float haloFalloff = smoothstep(1.24, 1.0, r);
-    float haloAlpha = pow(haloFalloff, 2.8) * (0.26 + 0.16 * sunWrap);
+    float haloAlpha = pow(haloFalloff, 2.8) * (0.24 + 0.16 * sunWrap);
 
     if (r > 1.0 + aa) {
       gl_FragColor = vec4(haloColor * haloAlpha, haloAlpha);
@@ -109,50 +109,50 @@ const FRAG_SHADER = `
     float diffuse = smoothstep(-0.28, 0.95, ndl);
     float shadow = 0.24 + 0.76 * diffuse;
 
-    // Realistic dark blue-grey ocean tones
-    vec3 oceanDeep = vec3(0.028, 0.058, 0.082);
-    vec3 oceanLit = vec3(0.068, 0.132, 0.172);
+    // Deep obsidian-slate ocean tones harmonized with #0B0B0D
+    vec3 oceanDeep = vec3(0.036, 0.040, 0.052);
+    vec3 oceanLit = vec3(0.078, 0.088, 0.110);
     vec3 oceanColor = mix(oceanDeep, oceanLit, diffuse);
     // Subtle continental shelf tint
-    oceanColor += vec3(0.028, 0.062, 0.072) * coastShelf * (1.0 - landMask) * (0.45 + 0.55 * diffuse);
+    oceanColor += vec3(0.038, 0.040, 0.046) * coastShelf * (1.0 - landMask) * (0.45 + 0.55 * diffuse);
 
-    // Subtle ocean specular highlight
+    // Subtle warm ocean specular highlight
     vec3 viewDir = vec3(0.0, 0.0, 1.0);
     vec3 halfVec = normalize(lightDir + viewDir);
     float spec = pow(max(dot(normal, halfVec), 0.0), 34.0) * (1.0 - landMask);
-    oceanColor += vec3(0.24, 0.34, 0.38) * spec * 0.42;
+    oceanColor += vec3(0.38, 0.34, 0.27) * spec * 0.34;
 
-    // Realistic dark slate blue-grey landmass tones (never neon green)
-    vec3 landDark = vec3(0.085, 0.128, 0.152);
-    vec3 landMid = vec3(0.165, 0.238, 0.275);
-    vec3 landHigh = vec3(0.245, 0.335, 0.375);
+    // Refined matte graphite-bronze landmass tones
+    vec3 landDark = vec3(0.105, 0.108, 0.116);
+    vec3 landMid = vec3(0.185, 0.182, 0.178);
+    vec3 landHigh = vec3(0.265, 0.254, 0.238);
     vec3 landColor = mix(landDark, mix(landMid, landHigh, relief), 0.35 + 0.65 * diffuse);
 
-    // Delicate coastline highlight blending cool slate with whisper of brand electric lime
-    vec3 coastTint = mix(vec3(0.38, 0.50, 0.52), vec3(0.639, 1.0, 0.071), 0.34 * diffuse + 0.12);
-    float coastEdge = smoothstep(0.34, 0.78, coastShelf) * (0.28 + 0.40 * diffuse);
+    // Delicate coastline rim blending warm slate with Champagne Gold
+    vec3 coastTint = mix(vec3(0.50, 0.46, 0.40), vec3(0.839, 0.718, 0.478), 0.42 * diffuse + 0.14);
+    float coastEdge = smoothstep(0.34, 0.78, coastShelf) * (0.28 + 0.42 * diffuse);
 
     vec3 surface = mix(oceanColor, landColor, landMask);
     surface += coastTint * coastEdge * 0.38;
 
     // Subtle graticule lines etched lightly into the sphere
-    vec3 gridColor = mix(vec3(0.28, 0.42, 0.44), vec3(0.639, 1.0, 0.071), 0.28);
+    vec3 gridColor = mix(vec3(0.36, 0.33, 0.28), vec3(0.839, 0.718, 0.478), 0.34);
     surface += gridColor * grid * (0.045 + 0.05 * diffuse) * (1.0 - landMask * 0.35);
 
     // Subtle digital connectivity nodes on land interiors
     float nightBoost = mix(0.65, 1.0, diffuse);
-    vec3 nodeTint = mix(vec3(0.639, 1.0, 0.071), vec3(0.96, 0.97, 0.95), 0.28);
+    vec3 nodeTint = mix(vec3(0.839, 0.718, 0.478), vec3(0.969, 0.957, 0.929), 0.28);
     surface += nodeTint * cityDot * landMask * 0.46 * nightBoost;
 
-    // Soft polar mist keeping top/bottom grounded in dark blue-grey palette
+    // Soft polar mist grounded in warm slate palette
     float polarMix = smoothstep(0.76, 0.98, abs(wy));
-    surface = mix(surface, vec3(0.26, 0.34, 0.38) * shadow, polarMix * 0.32 * landMask);
+    surface = mix(surface, vec3(0.32, 0.31, 0.29) * shadow, polarMix * 0.30 * landMask);
 
     // Subtle inner Fresnel atmospheric rim
     float fresnel = pow(1.0 - z, 3.0);
     float rimSun = smoothstep(-0.35, 0.9, ndl);
-    vec3 innerAtmo = mix(vec3(0.18, 0.30, 0.34), vec3(0.639, 1.0, 0.071), 0.34 * rimSun + 0.06);
-    surface += innerAtmo * fresnel * (0.42 + 0.28 * rimSun);
+    vec3 innerAtmo = mix(vec3(0.24, 0.22, 0.19), vec3(0.839, 0.718, 0.478), 0.38 * rimSun + 0.08);
+    surface += innerAtmo * fresnel * (0.38 + 0.26 * rimSun);
 
     // Anti-aliased sphere edge blend over unified outer halo
     float edgeMask = smoothstep(1.0 + aa, 1.0 - aa, r);
@@ -207,9 +207,9 @@ function drawFallbackEarth(ctx, width, height, cx, cy, radius, viewLatRad, viewL
 
   // Subtle outer atmospheric glow
   const outerGlow = ctx.createRadialGradient(cx, cy, radius * 0.88, cx, cy, radius * 1.24);
-  outerGlow.addColorStop(0, 'rgba(163, 255, 18, 0.16)');
-  outerGlow.addColorStop(0.45, 'rgba(72, 118, 130, 0.10)');
-  outerGlow.addColorStop(1, 'rgba(8, 11, 10, 0)');
+  outerGlow.addColorStop(0, 'rgba(214, 183, 122, 0.16)');
+  outerGlow.addColorStop(0.45, 'rgba(120, 108, 88, 0.09)');
+  outerGlow.addColorStop(1, 'rgba(11, 11, 13, 0)');
   ctx.fillStyle = outerGlow;
   ctx.beginPath();
   ctx.arc(cx, cy, radius * 1.24, 0, Math.PI * 2);
@@ -220,7 +220,7 @@ function drawFallbackEarth(ctx, width, height, cx, cy, radius, viewLatRad, viewL
   ctx.arc(cx, cy, radius, 0, Math.PI * 2);
   ctx.clip();
 
-  // Deep blue-grey ocean sphere body
+  // Deep obsidian-slate ocean sphere body
   const ocean = ctx.createRadialGradient(
     cx - radius * 0.34,
     cy - radius * 0.3,
@@ -229,14 +229,14 @@ function drawFallbackEarth(ctx, width, height, cx, cy, radius, viewLatRad, viewL
     cy,
     radius * 1.05
   );
-  ocean.addColorStop(0, '#122630');
-  ocean.addColorStop(0.55, '#09161D');
-  ocean.addColorStop(1, '#050A0D');
+  ocean.addColorStop(0, '#1D1E22');
+  ocean.addColorStop(0.55, '#111216');
+  ocean.addColorStop(1, '#08080A');
   ctx.fillStyle = ocean;
   ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
   // Subtle latitude/longitude grid lines
-  ctx.strokeStyle = 'rgba(163, 255, 18, 0.08)';
+  ctx.strokeStyle = 'rgba(214, 183, 122, 0.09)';
   ctx.lineWidth = 0.7;
   for (let lat = -60; lat <= 60; lat += 30) {
     ctx.beginPath();
@@ -278,7 +278,7 @@ function drawFallbackEarth(ctx, width, height, cx, cy, radius, viewLatRad, viewL
   }
 
   // Front-facing continent coastlines
-  ctx.strokeStyle = 'rgba(130, 175, 178, 0.58)';
+  ctx.strokeStyle = 'rgba(214, 183, 122, 0.52)';
   ctx.lineWidth = 1.1;
   for (const ring of LAND_POLYGONS) {
     ctx.beginPath();
@@ -302,9 +302,9 @@ function drawFallbackEarth(ctx, width, height, cx, cy, radius, viewLatRad, viewL
 
   // Subtle inner Fresnel highlight
   const rim = ctx.createRadialGradient(cx, cy, radius * 0.72, cx, cy, radius);
-  rim.addColorStop(0, 'rgba(163, 255, 18, 0)');
-  rim.addColorStop(0.85, 'rgba(72, 118, 128, 0.14)');
-  rim.addColorStop(1, 'rgba(163, 255, 18, 0.34)');
+  rim.addColorStop(0, 'rgba(214, 183, 122, 0)');
+  rim.addColorStop(0.85, 'rgba(166, 152, 128, 0.12)');
+  rim.addColorStop(1, 'rgba(214, 183, 122, 0.32)');
   ctx.fillStyle = rim;
   ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
 
@@ -313,7 +313,7 @@ function drawFallbackEarth(ctx, width, height, cx, cy, radius, viewLatRad, viewL
 
 function CategoryIcon({ name }) {
   const props = {
-    className: 'w-3.5 h-3.5 text-[#F5F7F2] shrink-0',
+    className: 'w-3.5 h-3.5 text-[#F7F4ED] shrink-0',
     fill: 'none',
     stroke: 'currentColor',
     strokeWidth: '1.8',
@@ -411,7 +411,7 @@ function getTierFromWidth(w) {
   return 'mobile';
 }
 
-function HeroGlobe({ stageRef }) {
+function HeroGlobe({ stageRef, compact = false }) {
   const canvasRef = useRef(null);
   const svgRef = useRef(null);
   const orbitRef = useRef(null);
@@ -706,7 +706,7 @@ function HeroGlobe({ stageRef }) {
 
       const cx = width * 0.5;
       const cy = height * 0.5;
-      const radius = Math.min(width, height) * (isMobile ? 0.355 : 0.34);
+      const radius = Math.min(width, height) * (compact ? 0.41 : isMobile ? 0.355 : 0.34);
 
       // 1. Render realistic 3D Earth on the single canvas
       if (isWebGL && gl && !contextLost) {
@@ -815,7 +815,7 @@ function HeroGlobe({ stageRef }) {
 
         // Smooth fade as markers rotate past the horizon limb
         const nodeVis = Math.max(0, Math.min(1, (cam.z - 0.02) / 0.16));
-        const cardVis = Math.max(0, Math.min(1, (cam.z - 0.18) / 0.24));
+        const cardVis = compact ? 0 : Math.max(0, Math.min(1, (cam.z - 0.18) / 0.24));
 
         nodeEl.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
         nodeEl.style.opacity = nodeVis.toFixed(2);
@@ -827,7 +827,7 @@ function HeroGlobe({ stageRef }) {
         }
 
         const bob = reducedMotion ? 0 : Math.sin(elapsed * 1.45 + m.phase) * 3.5;
-        const cardW = isMobile ? 96 : tier === 'tablet' ? 124 : 138;
+        const cardW = isMobile ? 104 : tier === 'tablet' ? 148 : 168;
         const cardH = isMobile ? 26 : 30;
         const outDirX = pt.x >= cx ? 1 : -1;
         const outDirY = pt.y >= cy ? 1 : -1;
@@ -879,7 +879,7 @@ function HeroGlobe({ stageRef }) {
       });
 
       // 5. Update coordinate HUD readout (throttled ~6Hz to avoid layout churn)
-      if (coordRef.current && now - lastCoordUpdate > 160) {
+      if (coordRef.current && !compact && now - lastCoordUpdate > 160) {
         coordRef.current.textContent = formatCoord(viewLatRad * RAD2DEG, viewLonRad * RAD2DEG);
         lastCoordUpdate = now;
       }
@@ -910,17 +910,19 @@ function HeroGlobe({ stageRef }) {
         if (program) gl.deleteProgram(program);
       }
     };
-  }, [stageRef, tier, reducedMotion]);
+  }, [stageRef, tier, reducedMotion, compact]);
 
   return (
     <div className="relative w-full h-full">
       {/* Live coordinate HUD readout */}
-      <div
-        ref={coordRef}
-        className="pointer-events-none absolute bottom-4 left-6 z-30 font-mono text-[10px] tracking-[0.14em] text-[#F5F7F2]/65"
-      >
-        {formatCoord(INITIAL_VIEW.latDeg, INITIAL_VIEW.lonDeg)}
-      </div>
+      {!compact && (
+        <div
+          ref={coordRef}
+          className="pointer-events-none absolute bottom-4 left-6 z-30 font-mono text-[10px] tracking-[0.14em] text-[#A6A19A]/80"
+        >
+          {formatCoord(INITIAL_VIEW.latDeg, INITIAL_VIEW.lonDeg)}
+        </div>
+      )}
 
       {/* Single 3D Earth Canvas (WebGL with automatic 2D Canvas fallback) */}
       <canvas
@@ -937,7 +939,7 @@ function HeroGlobe({ stageRef }) {
         aria-hidden="true"
       >
         <defs>
-          <filter id="limePulseGlow" x="-80%" y="-80%" width="260%" height="260%">
+          <filter id="goldPulseGlow" x="-80%" y="-80%" width="260%" height="260%">
             <feGaussianBlur stdDeviation="2.6" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
@@ -950,12 +952,12 @@ function HeroGlobe({ stageRef }) {
         <path
           ref={orbitRef}
           fill="none"
-          stroke="rgba(163, 255, 18, 0.16)"
+          stroke="rgba(214, 183, 122, 0.22)"
           strokeWidth="0.9"
           strokeDasharray="3 6"
         />
 
-        {/* Curved electric-lime network connection arcs */}
+        {/* Curved Champagne Gold network connection arcs */}
         {NETWORK_ARCS.map((arc, idx) => (
           <path
             key={`${arc.from}-${arc.to}`}
@@ -963,13 +965,13 @@ function HeroGlobe({ stageRef }) {
               arcPathRefs.current[idx] = el;
             }}
             fill="none"
-            stroke="rgba(163, 255, 18, 0.36)"
-            strokeWidth="1.15"
+            stroke="rgba(214, 183, 122, 0.42)"
+            strokeWidth="1.1"
             strokeLinecap="round"
           />
         ))}
 
-        {/* Traveling light pulse tails + bright soft-white cores */}
+        {/* Traveling light pulse tails + bright warm-white cores */}
         {NETWORK_ARCS.map((arc, idx) => (
           <g key={`pulse-${arc.from}-${arc.to}`}>
             <path
@@ -977,8 +979,8 @@ function HeroGlobe({ stageRef }) {
                 pulseTrailRefs.current[idx] = el;
               }}
               fill="none"
-              stroke="#A3FF12"
-              strokeWidth="1.85"
+              stroke="#E8D5A8"
+              strokeWidth="1.7"
               strokeLinecap="round"
               opacity="0"
             />
@@ -987,16 +989,16 @@ function HeroGlobe({ stageRef }) {
                 pulseHaloRefs.current[idx] = el;
               }}
               r="5.5"
-              fill="rgba(163, 255, 18, 0.32)"
+              fill="rgba(214, 183, 122, 0.30)"
               opacity="0"
             />
             <circle
               ref={(el) => {
                 pulseHeadRefs.current[idx] = el;
               }}
-              r="2.1"
-              fill="#F5F7F2"
-              filter="url(#limePulseGlow)"
+              r="2.0"
+              fill="#F7F4ED"
+              filter="url(#goldPulseGlow)"
               opacity="0"
             />
           </g>
@@ -1009,7 +1011,7 @@ function HeroGlobe({ stageRef }) {
             ref={(el) => {
               leaderLineRefs.current[idx] = el;
             }}
-            stroke="rgba(163, 255, 18, 0.42)"
+            stroke="rgba(214, 183, 122, 0.40)"
             strokeWidth="0.85"
             strokeDasharray="2 2.5"
             opacity="0"
@@ -1029,11 +1031,11 @@ function HeroGlobe({ stageRef }) {
             className="absolute top-0 left-0"
           >
             <span
-              className="globe-node-pulse absolute top-1/2 left-1/2 w-4 h-4 rounded-full border border-[#A3FF12]/80"
+              className={`globe-node-pulse absolute top-1/2 left-1/2 ${compact ? 'w-2.5 h-2.5' : 'w-4 h-4'} rounded-full border border-[#D6B77A]/80`}
               style={{ animationDelay: `${(idx * 0.42).toFixed(2)}s` }}
             />
-            <span className="relative block w-2.5 h-2.5 rounded-full bg-[#A3FF12] shadow-[0_0_12px_rgba(163,255,18,0.85)] ring-1 ring-[#F5F7F2]/60" />
-            <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-[#F5F7F2]" />
+            <span className={`relative block ${compact ? 'w-1.5 h-1.5' : 'w-2.5 h-2.5'} rounded-full bg-[#D6B77A] shadow-[0_0_10px_rgba(214,183,122,0.75)] ring-1 ring-[#F7F4ED]/65`} />
+            <span className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 ${compact ? 'w-0.5 h-0.5' : 'w-1 h-1'} rounded-full bg-[#F7F4ED]`} />
           </div>
         ))}
       </div>
@@ -1047,12 +1049,12 @@ function HeroGlobe({ stageRef }) {
               markerCardRefs.current[idx] = el;
             }}
             style={{ opacity: 0, willChange: 'transform, opacity' }}
-            className="absolute top-0 left-0 inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg bg-[#080B0A]/85 backdrop-blur-md border border-[#A3FF12]/28 shadow-[0_10px_28px_-10px_rgba(0,0,0,0.9)] whitespace-nowrap"
+            className="absolute top-0 left-0 inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg bg-[#0B0B0D]/88 backdrop-blur-md border border-[rgba(214,183,122,0.28)] shadow-[0_12px_30px_-12px_rgba(0,0,0,0.92)] whitespace-nowrap"
           >
-            <span className="flex items-center justify-center w-5 h-5 rounded-md bg-[#A3FF12]/12 border border-[#A3FF12]/25 shrink-0">
+            <span className="flex items-center justify-center w-5 h-5 rounded-md bg-[#D6B77A]/12 border border-[rgba(214,183,122,0.28)] shrink-0">
               <CategoryIcon name={m.icon} />
             </span>
-            <span className="font-mono text-[9.5px] sm:text-[10.5px] font-medium tracking-[0.04em] text-[#F5F7F2]">
+            <span className="font-mono text-[9.5px] sm:text-[10.5px] font-medium tracking-[0.04em] text-[#F7F4ED]">
               {tier === 'mobile' ? m.shortLabel : m.category}
             </span>
           </div>

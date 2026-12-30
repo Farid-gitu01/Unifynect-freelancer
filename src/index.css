@@ -1,34 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --color-void: #080B0A;
-  --color-charcoal: #151A17;
-  --color-electric: #A3FF12;
-  --color-secgreen: #72D92A;
-  --color-muted: #9CA3AF;
+  --color-obsidian: #0B0B0D;
+  --color-surface: #171719;
+  --color-champagne: #D6B77A;
+  --color-champagne-light: #E8D5A8;
+  --color-warmwhite: #F7F4ED;
+  --color-muted: #A6A19A;
 
   --font-display: "Space Grotesk", sans-serif;
   --font-sans: "Inter", sans-serif;
 
-  --shadow-electric-sm: 0 8px 28px -6px rgba(163, 255, 18, 0.32);
-  --shadow-electric-glow: 0 0 36px -6px rgba(163, 255, 18, 0.25);
+  --shadow-champagne-sm: 0 10px 28px -12px rgba(214, 183, 122, 0.28);
+  --shadow-editorial: 0 28px 64px -28px rgba(0, 0, 0, 0.85);
 }
 
 :root {
-  --bg-void: #080B0A;
-  --bg-charcoal: #151A17;
-  --accent-electric: #A3FF12;
-  --accent-secondary: #72D92A;
-  --text-white: #FFFFFF;
-  --text-muted: #9CA3AF;
+  --bg-primary: #0B0B0D;
+  --bg-secondary: #171719;
+  --accent-gold: #D6B77A;
+  --accent-gold-light: #E8D5A8;
+  --text-primary: #F7F4ED;
+  --text-muted: #A6A19A;
+  --border-subtle: rgba(214, 183, 122, 0.18);
 }
 
 @layer base {
+  html {
+    background-color: #0B0B0D;
+    scroll-padding-top: 5.5rem;
+  }
+
   body {
-    background-color: #080B0A;
-    color: #FFFFFF;
+    background-color: #0B0B0D;
+    color: #F7F4ED;
     font-family: 'Inter', sans-serif;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -38,20 +45,7 @@
   }
 }
 
-/* Subtle Architectural Line Grid */
-.arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-.arch-grid-masked {
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
-}
-
-/* Electric Green Navigation Hover Underline */
+/* Minimal Champagne Navigation Underline */
 .nav-link {
   position: relative;
   padding-bottom: 4px;
@@ -62,8 +56,8 @@
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 1.5px;
-  background-color: #A3FF12;
+  height: 1px;
+  background-color: #D6B77A;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -73,98 +67,58 @@
   transform-origin: left;
 }
 
-/* Architectural Service Card & Interactive Schematic */
+/* Editorial Card Surface */
 .studio-card {
-  background-color: #151A17;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+  background-color: #171719;
+  border: 1px solid rgba(214, 183, 122, 0.18);
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease;
 }
 .studio-card:hover {
-  border-color: #A3FF12;
-  transform: translateY(-4px);
-  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.8), 0 0 24px -10px rgba(163, 255, 18, 0.22);
-}
-
-/* Schematic Hover Illumination */
-.schematic-box {
-  border-color: rgba(255, 255, 255, 0.09);
-  background-color: rgba(8, 11, 10, 0.55);
-  transition: border-color 0.35s ease, background-color 0.35s ease;
-}
-.studio-card:hover .schematic-box {
-  border-color: rgba(163, 255, 18, 0.38);
-  background-color: rgba(8, 11, 10, 0.85);
-}
-.schematic-accent {
-  transition: all 0.35s ease;
-}
-.studio-card:hover .schematic-accent {
-  border-color: #A3FF12;
-  background-color: rgba(163, 255, 18, 0.14);
-  color: #A3FF12;
-}
-
-/* Timeline Traveling Data Pulse */
-@keyframes timelinePulse {
-  0% {
-    left: 0%;
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    left: 100%;
-    opacity: 0;
-  }
-}
-.timeline-pulse-dot {
-  animation: timelinePulse 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border-color: rgba(214, 183, 122, 0.48);
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px -26px rgba(0, 0, 0, 0.9);
 }
 
 /* 3D Network Earth Marker Pulse */
 @keyframes globeNodePulse {
   0% {
     transform: translate(-50%, -50%) scale(0.55);
-    opacity: 0.78;
+    opacity: 0.72;
   }
   70% {
     opacity: 0.14;
   }
   100% {
-    transform: translate(-50%, -50%) scale(2.45);
+    transform: translate(-50%, -50%) scale(2.4);
     opacity: 0;
   }
 }
 .globe-node-pulse {
-  animation: globeNodePulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: globeNodePulse 3.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .globe-node-pulse {
     animation: none;
-    opacity: 0.25;
+    opacity: 0.28;
     transform: translate(-50%, -50%) scale(1.45);
-  }
-  .timeline-pulse-dot {
-    animation: none;
   }
 }
 
-/* Custom Scrollbar */
+/* Minimal Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #080B0A;
+  background: #0B0B0D;
 }
 ::-webkit-scrollbar-thumb {
-  background: #151A17;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #232220;
+  border: 1px solid rgba(214, 183, 122, 0.18);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A3FF12;
+  background: #D6B77A;
 }

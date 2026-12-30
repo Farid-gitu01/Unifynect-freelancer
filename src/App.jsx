@@ -15,6 +15,7 @@ function App() {
   const [projectModalOpen, setProjectModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('Website Design & Development');
   const [previewKey, setPreviewKey] = useState(null);
+  const [contactVisible, setContactVisible] = useState(false);
 
   const openProjectModal = useCallback((track) => {
     if (track) {
@@ -25,10 +26,6 @@ function App() {
 
   const closeProjectModal = useCallback(() => {
     setProjectModalOpen(false);
-  }, []);
-
-  const openPreviewModal = useCallback((key) => {
-    setPreviewKey(key);
   }, []);
 
   const closePreviewModal = useCallback(() => {
@@ -66,17 +63,52 @@ function App() {
     };
   }, []);
 
+  // Hide floating quick-contact button when #contact form is already in view
+  useEffect(() => {
+    const contactEl = document.getElementById('contact');
+    if (!contactEl || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setContactVisible(entry.isIntersecting);
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(contactEl);
+    return () => observer.disconnect();
+  }, []);
+
+  const showQuickContact = !contactVisible && !projectModalOpen && !previewKey;
+
   return (
     <>
       <Navbar onOpenProjectModal={openProjectModal} />
       <Hero onOpenProjectModal={openProjectModal} />
       <Services onOpenProjectModal={openProjectModal} />
-      <Projects onOpenPreviewModal={openPreviewModal} />
+      <Projects />
       <About />
       <Process />
       <Testimonials />
-      <Contact onOpenProjectModal={openProjectModal} />
+      <Contact />
       <Footer onOpenProjectModal={openProjectModal} />
+
+      {/* Subtle Floating Quick-Contact Trigger (hides automatically when #contact or modal is visible) */}
+      {showQuickContact && (
+        <a
+          href="#contact"
+          onClick={(e) => {
+            if (window.innerWidth >= 1024) {
+              e.preventDefault();
+              openProjectModal('Website Design & Development');
+            }
+          }}
+          aria-label="Contact Unifynect to start a project"
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-[#171719] border border-[rgba(214,183,122,0.38)] text-[#F7F4ED] hover:border-[#D6B77A] hover:text-[#E8D5A8] text-xs font-display font-bold uppercase tracking-[0.08em] shadow-editorial transition-colors"
+        >
+          <span className="w-2 h-2 rounded-full bg-[#D6B77A]" />
+          <span>Let&apos;s Talk</span>
+        </a>
+      )}
+
       <ProjectModal
         isOpen={projectModalOpen}
         selectedService={selectedService}

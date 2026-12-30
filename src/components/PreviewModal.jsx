@@ -234,18 +234,18 @@ function PreviewModal({ projectKey, onClose, onBuildSimilar }) {
     <div
       id="previewModal"
       onClick={handleBackdropClick}
-      className={`fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} items-center justify-center p-4 bg-[#080B0A]/90 backdrop-blur-md`}
+      className={`fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} items-center justify-center p-4 bg-[#0B0B0D]/90 backdrop-blur-md`}
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-4xl rounded-2xl bg-[#151A17] border border-white/15 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-4xl rounded-2xl bg-[#171719] border border-[rgba(214,183,122,0.2)] shadow-2xl overflow-hidden">
         {/* Top Browser Bar */}
-        <div className="bg-[#0E1210] px-4 py-3 flex items-center justify-between border-b border-white/10">
+        <div className="bg-[#121214] px-4 py-3 flex items-center justify-between border-b border-[rgba(214,183,122,0.16)]">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
-            <span className="w-2.5 h-2.5 rounded-full bg-[#A3FF12]" />
-            <span id="previewDomainLabel" className="ml-3 px-3 py-1 rounded bg-[#080B0A] border border-white/10 font-mono text-xs text-[#9CA3AF]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#D6B77A]" />
+            <span id="previewDomainLabel" className="ml-3 px-3 py-1 rounded bg-[#0B0B0D] border border-[rgba(214,183,122,0.16)] font-mono text-xs text-[#A6A19A]">
               {PROJECT_DOMAINS[projectKey] || 'koroku.tokyo'}
             </span>
           </div>
@@ -254,7 +254,7 @@ function PreviewModal({ projectKey, onClose, onBuildSimilar }) {
             <button
               type="button"
               onClick={onBuildSimilar}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#A3FF12] text-[#080B0A] font-display text-xs font-bold uppercase tracking-wider hover:brightness-110 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#D6B77A] text-[#0B0B0D] font-display text-xs font-bold uppercase tracking-wider hover:bg-[#E8D5A8] cursor-pointer"
             >
               Build Similar Platform &rarr;
             </button>
@@ -262,7 +262,7 @@ function PreviewModal({ projectKey, onClose, onBuildSimilar }) {
               type="button"
               onClick={onClose}
               aria-label="Close Preview"
-              className="p-1.5 rounded-lg bg-[#080B0A] border border-white/10 text-[#9CA3AF] hover:text-white hover:border-[#A3FF12] cursor-pointer"
+              className="p-1.5 rounded-lg bg-[#0B0B0D] border border-[rgba(214,183,122,0.2)] text-[#A6A19A] hover:text-[#F7F4ED] hover:border-[#D6B77A] cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -272,7 +272,7 @@ function PreviewModal({ projectKey, onClose, onBuildSimilar }) {
         </div>
 
         {/* Modal Content Body */}
-        <div id="previewModalBody" className="p-6 sm:p-10 bg-[#080B0A] max-h-[82vh] overflow-y-auto">
+        <div id="previewModalBody" className="p-6 sm:p-10 bg-[#0B0B0D] max-h-[82vh] overflow-y-auto">
           {renderPreviewBody(projectKey)}
         </div>
       </div>

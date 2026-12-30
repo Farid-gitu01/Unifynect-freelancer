@@ -68,36 +68,36 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
     <div
       id="projectModal"
       onClick={handleBackdropClick}
-      className={`fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} items-center justify-center p-4 overflow-y-auto bg-[#080B0A]/85 backdrop-blur-md`}
+      className={`fixed inset-0 z-50 ${isOpen ? 'flex' : 'hidden'} items-center justify-center p-4 overflow-y-auto bg-[#0B0B0D]/88 backdrop-blur-md`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="inquiryModalHeading"
     >
-      <div className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-[#151A17] border border-white/15 p-6 sm:p-8 shadow-2xl">
-        {/* Corner Accents */}
-        <span className="pointer-events-none absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#A3FF12]" />
-        <span className="pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#A3FF12]" />
+      <div className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl bg-[#171719] border border-[rgba(214,183,122,0.24)] p-6 sm:p-8 shadow-2xl">
+        {/* Corner Hairlines */}
+        <span className="pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t border-l border-[#D6B77A]" />
+        <span className="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b border-r border-[#D6B77A]" />
 
         <button
           type="button"
           onClick={onClose}
           aria-label="Close Modal"
-          className="absolute top-5 right-5 w-9 h-9 rounded-lg bg-[#080B0A] border border-white/10 text-[#9CA3AF] hover:text-white hover:border-[#A3FF12] flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-5 right-5 w-9 h-9 rounded-lg bg-[#0B0B0D] border border-[rgba(214,183,122,0.2)] text-[#A6A19A] hover:text-[#F7F4ED] hover:border-[#D6B77A] flex items-center justify-center transition-colors cursor-pointer"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.9" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
         {/* Inquiry Form View */}
         <div id="inquiryFormView" className={submitted ? 'hidden' : ''}>
-          <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A3FF12] mb-1.5 pr-12">
+          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#D6B77A] mb-1.5 pr-12">
             LET&apos;S CONNECT
           </div>
-          <h3 id="inquiryModalHeading" className="font-display text-2xl sm:text-3xl font-bold uppercase text-white pr-12">
+          <h3 id="inquiryModalHeading" className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#F7F4ED] pr-12">
             Have a Project in Mind?
           </h3>
-          <p className="text-sm text-[#9CA3AF] mt-1 mb-6">
+          <p className="text-sm text-[#A6A19A] mt-1.5 mb-6 leading-relaxed">
             Let&apos;s discuss your business goals and explore how the right website can help you build a stronger online presence.
           </p>
 
@@ -127,7 +127,7 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
 
             {/* Service Toggle Pills */}
             <div>
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-2">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A19A] mb-2">
                 Service Required
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -142,8 +142,8 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                       onClick={() => onSelectService(option.value)}
                       className={`service-pill px-3.5 py-3 rounded-lg border text-left font-display text-xs font-bold uppercase tracking-wide transition-all cursor-pointer disabled:opacity-60 ${
                         isActive
-                          ? 'border-[#A3FF12] bg-[#A3FF12]/15 text-[#A3FF12]'
-                          : 'border-white/10 bg-[#080B0A] text-[#9CA3AF] hover:border-white/25'
+                          ? 'border-[#D6B77A] bg-[#D6B77A]/14 text-[#E8D5A8]'
+                          : 'border-[rgba(214,183,122,0.16)] bg-[#0B0B0D] text-[#A6A19A] hover:border-[rgba(214,183,122,0.36)] hover:text-[#F7F4ED]'
                       }`}
                     >
                       {option.label}
@@ -156,7 +156,7 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="clientName" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                <label htmlFor="clientName" className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A19A] mb-1.5">
                   Your Name
                 </label>
                 <input
@@ -168,11 +168,11 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Jordan Vance"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0D] border border-[rgba(214,183,122,0.18)] text-sm text-[#F7F4ED] placeholder-[#A6A19A]/45 focus:outline-none focus:border-[#D6B77A] disabled:opacity-60"
                 />
               </div>
               <div>
-                <label htmlFor="clientEmail" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+                <label htmlFor="clientEmail" className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A19A] mb-1.5">
                   Email Address
                 </label>
                 <input
@@ -184,15 +184,15 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="jordan@company.com"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0D] border border-[rgba(214,183,122,0.18)] text-sm text-[#F7F4ED] placeholder-[#A6A19A]/45 focus:outline-none focus:border-[#D6B77A] disabled:opacity-60"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="companyName" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
-                  Business / Company Name <span className="text-white/40">(Optional)</span>
+                <label htmlFor="companyName" className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A19A] mb-1.5">
+                  Business / Company Name <span className="text-[#A6A19A]/55">(Optional)</span>
                 </label>
                 <input
                   id="companyName"
@@ -202,12 +202,12 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="Acme Studio"
                   disabled={submitting}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0D] border border-[rgba(214,183,122,0.18)] text-sm text-[#F7F4ED] placeholder-[#A6A19A]/45 focus:outline-none focus:border-[#D6B77A] disabled:opacity-60"
                 />
               </div>
               <div>
-                <label htmlFor="phone" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
-                  Phone <span className="text-white/40">(Optional)</span>
+                <label htmlFor="phone" className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A19A] mb-1.5">
+                  Phone <span className="text-[#A6A19A]/55">(Optional)</span>
                 </label>
                 <input
                   id="phone"
@@ -217,13 +217,13 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98000 00000"
                   disabled={submitting}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0D] border border-[rgba(214,183,122,0.18)] text-sm text-[#F7F4ED] placeholder-[#A6A19A]/45 focus:outline-none focus:border-[#D6B77A] disabled:opacity-60"
                 />
               </div>
             </div>
 
             <div>
-              <label htmlFor="projectScope" className="block font-mono text-[11px] uppercase tracking-wider text-[#9CA3AF] mb-1.5">
+              <label htmlFor="projectScope" className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#A6A19A] mb-1.5">
                 Project Details
               </label>
               <textarea
@@ -235,14 +235,14 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
                 onChange={(e) => setProjectScope(e.target.value)}
                 disabled={submitting}
                 placeholder="Tell us about your business, goals, current website (if any), and what you need..."
-                className="w-full px-3.5 py-2.5 rounded-lg bg-[#080B0A] border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#A3FF12] disabled:opacity-60"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-[#0B0B0D] border border-[rgba(214,183,122,0.18)] text-sm text-[#F7F4ED] placeholder-[#A6A19A]/45 focus:outline-none focus:border-[#D6B77A] disabled:opacity-60"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3.5 rounded-lg bg-[#A3FF12] text-[#080B0A] font-display font-bold text-sm uppercase tracking-wider hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-electric-sm cursor-pointer"
+              className="w-full py-3.5 rounded-lg bg-[#D6B77A] text-[#0B0B0D] font-display font-bold text-sm uppercase tracking-[0.06em] hover:bg-[#E8D5A8] disabled:opacity-60 disabled:cursor-not-allowed transition-colors shadow-champagne-sm cursor-pointer"
             >
               {submitting ? 'Sending Inquiry...' : 'Send Project Inquiry \u2192'}
             </button>
@@ -251,21 +251,21 @@ function ProjectModal({ isOpen, selectedService, onSelectService, onClose }) {
 
         {/* Studio Confirmation State */}
         <div id="inquirySuccessView" className={`${submitted ? '' : 'hidden'} py-8 text-center space-y-4`}>
-          <div className="w-14 h-14 rounded-xl bg-[#A3FF12]/15 border border-[#A3FF12] text-[#A3FF12] flex items-center justify-center mx-auto">
-            <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+          <div className="w-14 h-14 rounded-xl bg-[#D6B77A]/14 border border-[#D6B77A] text-[#E8D5A8] flex items-center justify-center mx-auto">
+            <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <div className="font-mono text-xs uppercase tracking-widest text-[#72D92A]">TRANSMISSION CONFIRMED</div>
-          <h3 className="font-display text-2xl font-bold uppercase text-white">Brief Received by Studio</h3>
-          <p className="text-sm text-[#9CA3AF] max-w-sm mx-auto leading-relaxed">
-            We&apos;ve queued your <span id="confirmedServiceLabel" className="text-[#A3FF12] font-semibold">{confirmedService}</span> inquiry. A Unifynect lead strategist will connect with you shortly.
+          <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#D6B77A]">TRANSMISSION CONFIRMED</div>
+          <h3 className="font-display text-2xl font-bold uppercase text-[#F7F4ED]">Brief Received by Studio</h3>
+          <p className="text-sm text-[#A6A19A] max-w-sm mx-auto leading-relaxed">
+            We&apos;ve queued your <span id="confirmedServiceLabel" className="text-[#E8D5A8] font-semibold">{confirmedService}</span> inquiry. A Unifynect lead strategist will connect with you shortly.
           </p>
           <div className="pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 rounded-lg bg-[#080B0A] border border-white/15 text-white font-display text-xs font-bold uppercase tracking-wider hover:border-[#A3FF12] transition-colors cursor-pointer"
+              className="px-6 py-2.5 rounded-lg bg-[#0B0B0D] border border-[rgba(214,183,122,0.24)] text-[#F7F4ED] font-display text-xs font-bold uppercase tracking-[0.08em] hover:border-[#D6B77A] hover:text-[#E8D5A8] transition-colors cursor-pointer"
             >
               Return to Studio
             </button>

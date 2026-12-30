@@ -1,108 +1,255 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import HeroGlobe from './hero/HeroGlobe.jsx';
 
+const HERO_CONCEPTS = [
+  {
+    id: 'gym',
+    label: 'Gym',
+    title: 'Luxury Fitness & Gym Concept',
+    src: '/images/concepts/gym.webp',
+    alt: 'Concept website design for a modern luxury gym and fitness studio',
+  },
+  {
+    id: 'salon',
+    label: 'Beauty Salon',
+    title: 'Luxury Beauty Salon Concept',
+    src: '/images/concepts/salon.webp',
+    alt: 'Concept website design for a modern luxury beauty salon and bridal studio',
+  },
+  {
+    id: 'dental',
+    label: 'Dental Clinic',
+    title: 'Modern Dental Clinic Concept',
+    src: '/images/concepts/dental.webp',
+    alt: 'Concept website design for a calm modern dental clinic',
+    fit: 'contain',
+    bg: '#F5F4EF',
+  },
+  {
+    id: 'hospital',
+    label: 'Hospital',
+    title: 'Hospital & Healthcare Concept',
+    src: '/images/concepts/hospital.webp',
+    alt: 'Concept website design for a modern hospital and healthcare center',
+  },
+  {
+    id: 'restaurant',
+    label: 'Restaurant',
+    title: 'Fine Dining & Restaurant Concept',
+    src: '/images/concepts/restaurant.webp',
+    alt: 'Concept website design for an Italian restaurant and online ordering experience',
+  },
+  {
+    id: 'cafe',
+    label: 'Cafe',
+    title: 'Artisan Coffee & Cafe Concept',
+    src: '/images/concepts/cafe.webp',
+    alt: 'Concept website design for a specialty coffee house and cafe',
+  },
+];
+
+function BrowserBar({ title }) {
+  return (
+    <div className="px-3.5 py-2 bg-[#141416] border-b border-[rgba(214,183,122,0.14)] flex items-center justify-between gap-2">
+      <div className="flex items-center gap-1.5">
+        <span className="w-2 h-2 rounded-full bg-[#D6B77A]/55" />
+        <span className="w-2 h-2 rounded-full bg-[#F7F4ED]/25" />
+        <span className="w-2 h-2 rounded-full bg-[#F7F4ED]/15" />
+      </div>
+      <span className="font-mono text-[10px] tracking-[0.08em] text-[#A6A19A] truncate">
+        {title}
+      </span>
+      <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#D6B77A]/80 shrink-0">
+        Concept
+      </span>
+    </div>
+  );
+}
+
 function Hero({ onOpenProjectModal }) {
-  const stageRef = useRef(null);
+  const [activeId, setActiveId] = useState('gym');
+  const globeStageRef = useRef(null);
+
+  const activeConcept = HERO_CONCEPTS.find((c) => c.id === activeId) || HERO_CONCEPTS[0];
+  const secondaryLeft = HERO_CONCEPTS.find((c) => c.id === (activeId === 'hospital' ? 'dental' : 'hospital'));
+  const secondaryRight = HERO_CONCEPTS.find((c) => c.id === (activeId === 'salon' ? 'restaurant' : 'salon'));
 
   return (
-    <section id="home" className="relative min-h-[calc(100vh-5rem)] flex items-center bg-[#080B0A] overflow-hidden py-16 lg:py-20">
-      {/* Faint Architectural Line Grid */}
-      <div className="pointer-events-none absolute inset-0 arch-grid arch-grid-masked" />
-
-      {/* Restrained Atmospheric Dark-Green Radial Lighting Behind Right Visual */}
-      <div className="pointer-events-none absolute top-1/2 right-[8%] -translate-y-1/2 w-[560px] h-[560px] rounded-full bg-[#72D92A]/[0.09] blur-[140px]" />
-
-      <div className="relative max-w-[1380px] mx-auto px-6 lg:px-12 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column (7 Cols): Technical Badge, Bold Uppercase Display Headline, CTAs & Metrics */}
-          <div className="lg:col-span-7 space-y-8">
-            {/* Monospace/Uppercase Technical Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-[#151A17] border border-white/10">
-              <span className="w-2 h-2 rounded-full bg-[#A3FF12]" />
-              <span className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-white/90">
-                WEB DESIGN &amp; DEVELOPMENT FOR GROWING BUSINESSES
-              </span>
+    <section
+      id="home"
+      className="relative bg-[#0B0B0D] overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28"
+    >
+      <div className="relative max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* LEFT: Editorial Copy & CTAs */}
+          <div className="lg:col-span-5 space-y-7">
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#D6B77A]">
+              <span className="w-6 h-[1px] bg-[#D6B77A]" />
+              <span>Web Design &amp; Development Agency</span>
             </div>
 
-            {/* Large Bold Uppercase Display Headline */}
-            <h1 className="font-display text-4xl sm:text-6xl xl:text-[68px] font-bold uppercase tracking-[-0.03em] leading-[0.99] text-white">
-              Your Business Deserves a <span className="text-[#A3FF12]">Better Website.</span>
+            <h1 className="font-display text-4xl sm:text-5xl xl:text-[62px] font-bold tracking-[-0.035em] leading-[1.03] text-[#F7F4ED]">
+              Crafting Modern{' '}
+              <span className="text-[#D6B77A]">Digital Presence</span>{' '}
+              for Growing Businesses.
             </h1>
 
-            {/* Supporting Text */}
-            <p className="text-base sm:text-lg text-[#9CA3AF] max-w-xl leading-relaxed">
-              We design and develop modern, responsive websites that help businesses build a strong online presence, showcase their services, and connect with potential customers.
+            <p className="text-base sm:text-[17px] text-[#A6A19A] leading-relaxed max-w-lg">
+              We design and build fast, responsive websites for cafes, restaurants, hospitals, dental clinics, gyms, salons, and ambitious local brands.
             </p>
 
-            {/* CTA Button Group */}
             <div className="flex flex-wrap items-center gap-4 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenProjectModal('Website Design & Development')}
-                className="group inline-flex items-center gap-3 px-7 py-4 rounded-lg bg-[#A3FF12] text-[#080B0A] font-display font-bold text-sm uppercase tracking-wider hover:brightness-110 hover:-translate-y-0.5 transition-all duration-200 shadow-electric-sm cursor-pointer"
+                className="group inline-flex items-center gap-3 px-7 py-4 rounded-lg bg-[#D6B77A] text-[#0B0B0D] font-display font-bold text-sm uppercase tracking-[0.06em] hover:bg-[#E8D5A8] transition-colors shadow-champagne-sm cursor-pointer"
               >
-                <span>Start a Project</span>
-                <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                <span>Start Your Project</span>
+                <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </button>
 
               <a
-                href="#services"
-                className="inline-flex items-center justify-center px-7 py-4 rounded-lg bg-[#151A17]/70 border border-white/20 text-white font-display font-semibold text-sm uppercase tracking-wider hover:border-[#A3FF12] hover:text-[#A3FF12] transition-all duration-200"
+                href="#projects"
+                className="inline-flex items-center justify-center px-6 py-4 rounded-lg bg-[#171719] border border-[rgba(214,183,122,0.24)] text-[#F7F4ED] font-display font-semibold text-sm uppercase tracking-[0.06em] hover:border-[#D6B77A] hover:text-[#E8D5A8] transition-colors"
               >
-                Explore Our Services
+                Explore Our Work
               </a>
             </div>
 
-            {/* Subtle Bottom Strip — Genuine Tagline & Focus */}
-            <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4 max-w-2xl">
+            <div className="pt-7 border-t border-[rgba(214,183,122,0.18)] flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A3FF12]">
-                  UNIFYNECT
-                </div>
-                <div className="font-display text-sm sm:text-base font-semibold text-white mt-0.5">
+                <p className="font-display text-sm font-semibold text-[#F7F4ED]">
                   Connecting Ideas. Building Digital Experiences.
-                </div>
-              </div>
-              <div className="text-xs text-[#9CA3AF] sm:text-right max-w-xs">
-                Built for startups, restaurants &amp; cafes, gyms, clinics, and local growing businesses.
+                </p>
+                <p className="text-xs text-[#A6A19A] mt-1">
+                  Showcase visuals represent illustrative design concepts.
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column (5 Cols): Interactive 3D Network Earth with HUD Crosshairs */}
-          <div className="lg:col-span-5 flex items-center justify-center">
-            <div
-              id="heroStage"
-              ref={stageRef}
-              className="relative w-full aspect-square max-w-[540px] bg-[#0B100E]/65 border border-white/[0.08] rounded-2xl overflow-hidden select-none"
-            >
-              {/* Architectural HUD Corner Crosshairs */}
-              <span className="pointer-events-none absolute top-3 left-3 z-30 w-3.5 h-3.5 border-t-2 border-l-2 border-[#A3FF12]" />
-              <span className="pointer-events-none absolute top-3 right-3 z-30 w-3.5 h-3.5 border-t-2 border-r-2 border-[#A3FF12]" />
-              <span className="pointer-events-none absolute bottom-3 left-3 z-30 w-3.5 h-3.5 border-b-2 border-l-2 border-[#A3FF12]" />
-              <span className="pointer-events-none absolute bottom-3 right-3 z-30 w-3.5 h-3.5 border-b-2 border-r-2 border-[#A3FF12]" />
+          {/* RIGHT: Layered Editorial Website Concept Showcase + Compact 3D Network Earth */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* Main Layered Stage */}
+            <div className="relative pt-4 pb-8 sm:px-6">
+              {/* Top-Right Secondary Overlapping Preview (Desktop/Tablet) */}
+              <button
+                type="button"
+                onClick={() => setActiveId(secondaryRight.id)}
+                className="hidden sm:block absolute top-0 right-0 z-10 w-[34%] rounded-xl overflow-hidden bg-[#171719] border border-[rgba(214,183,122,0.22)] shadow-editorial hover:border-[#D6B77A] transition-colors text-left cursor-pointer"
+                aria-label={`Preview ${secondaryRight.label} concept`}
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src={secondaryRight.src}
+                    alt={secondaryRight.alt}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="px-2.5 py-1.5 bg-[#141416] flex items-center justify-between text-[10px] font-mono text-[#A6A19A]">
+                  <span>{secondaryRight.label}</span>
+                  <span className="text-[#D6B77A]">Concept</span>
+                </div>
+              </button>
 
-              {/* Minimalist Honest HUD Labels */}
-              <div className="pointer-events-none absolute top-4 left-6 z-30 flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-[#F5F7F2]/65">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#A3FF12]" />
-                <span>GLOBAL // NETWORK</span>
-              </div>
-              <div className="pointer-events-none absolute top-4 right-6 z-30 font-mono text-[10px] tracking-[0.12em] text-[#A3FF12]/80">
-                CONCEPT VIEW
-              </div>
-              <div className="pointer-events-none absolute bottom-4 right-6 z-30 font-mono text-[10px] tracking-[0.14em] text-[#F5F7F2]/55">
-                INTERACTIVE_3D
+              {/* Main Featured Browser Frame */}
+              <div className="relative z-20 sm:mr-16 sm:mt-10 rounded-2xl overflow-hidden bg-[#171719] border border-[rgba(214,183,122,0.28)] shadow-editorial">
+                <BrowserBar title={activeConcept.title} />
+                <div
+                  className="aspect-[16/10] w-full overflow-hidden"
+                  style={{ backgroundColor: activeConcept.bg || '#111113' }}
+                >
+                  <img
+                    src={activeConcept.src}
+                    alt={activeConcept.alt}
+                    loading="eager"
+                    decoding="async"
+                    className={`w-full h-full ${
+                      activeConcept.fit === 'contain' ? 'object-contain object-center' : 'object-cover object-top'
+                    } transition-opacity duration-300`}
+                  />
+                </div>
               </div>
 
-              {/* Subtle Center Atmospheric Backdrop Glow */}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <div className="w-64 h-64 rounded-full bg-[#A3FF12]/[0.05] blur-3xl" />
-              </div>
+              {/* Bottom-Left Secondary Overlapping Preview (Desktop/Tablet) */}
+              <button
+                type="button"
+                onClick={() => setActiveId(secondaryLeft.id)}
+                className="hidden sm:block absolute bottom-0 left-0 z-30 w-[32%] rounded-xl overflow-hidden bg-[#171719] border border-[rgba(214,183,122,0.24)] shadow-editorial hover:border-[#D6B77A] transition-colors text-left cursor-pointer"
+                aria-label={`Preview ${secondaryLeft.label} concept`}
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src={secondaryLeft.src}
+                    alt={secondaryLeft.alt}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="px-2.5 py-1.5 bg-[#141416] flex items-center justify-between text-[10px] font-mono text-[#A6A19A]">
+                  <span>{secondaryLeft.label}</span>
+                  <span className="text-[#D6B77A]">Concept</span>
+                </div>
+              </button>
 
-              {/* 3D Network Earth Canvas + Synchronized Arcs & Category Markers */}
-              <HeroGlobe stageRef={stageRef} />
+              {/* Secondary Compact 3D Network Earth — Right-Hand Corner */}
+              <div className="hidden sm:flex flex-col items-center gap-1.5 absolute bottom-1 right-2 z-30">
+                <div
+                  id="heroStage"
+                  ref={globeStageRef}
+                  className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-[#0E0E10] border border-[rgba(214,183,122,0.28)] overflow-hidden shadow-editorial"
+                  title="Global Digital Connectivity — Interactive 3D Earth"
+                >
+                  <HeroGlobe stageRef={globeStageRef} compact />
+                </div>
+                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#A6A19A]">
+                  Global Web
+                </span>
+              </div>
+            </div>
+
+            {/* All 6 Industry Concept Switcher Thumbnails */}
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+              {HERO_CONCEPTS.map((concept) => {
+                const isActive = concept.id === activeId;
+                return (
+                  <button
+                    key={concept.id}
+                    type="button"
+                    onClick={() => setActiveId(concept.id)}
+                    className={`group rounded-lg overflow-hidden bg-[#171719] border text-left transition-colors cursor-pointer ${
+                      isActive
+                        ? 'border-[#D6B77A]'
+                        : 'border-[rgba(214,183,122,0.16)] hover:border-[rgba(214,183,122,0.45)]'
+                    }`}
+                    aria-pressed={isActive}
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-[#111113]">
+                      <img
+                        src={concept.src}
+                        alt={concept.label}
+                        loading="lazy"
+                        decoding="async"
+                        className={`w-full h-full object-cover object-top transition-opacity duration-200 ${
+                          isActive ? 'opacity-100' : 'opacity-65 group-hover:opacity-95'
+                        }`}
+                      />
+                    </div>
+                    <div
+                      className={`px-2 py-1.5 font-mono text-[9.5px] truncate ${
+                        isActive ? 'text-[#E8D5A8]' : 'text-[#A6A19A] group-hover:text-[#F7F4ED]'
+                      }`}
+                    >
+                      {concept.label}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
